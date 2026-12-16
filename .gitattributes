@@ -1,0 +1,2 @@
+# Keep the same line endings on Windows and on GitHub's Linux computers.
+* text=auto eol=lf

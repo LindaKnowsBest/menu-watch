@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Momo Grill (Vilnius)",
+    "url": "https://meniuvilnius.momogrill.lt/",
+    "start_text": "À la carte",
+    "end_text": ""
+  },
+  {
+    "name": "Augustin",
+    "url": "https://meniu.augustin.lt/",
+    "start_text": "À la carte",
+    "end_text": ""
+  },
+  {
+    "name": "Džiaugsmas",
+    "url": "https://www.dziaugsmas.com/valgiarastis"
+  },
+  {
+    "name": "Skóg",
+    "url": "https://skog.lt/dining",
+    "start_text": "Vakarienė Skóg",
+    "end_text": "Rezervuoti staliuką"
+  },
+  {
+    "name": "Gaspar's",
+    "url": "https://www.gaspars.lt/menu",
+    "pdf_link": "LT_"
+  },
+  {
+    "name": "Motif",
+    "url": "https://www.motif.lt/",
+    "pdf_link": "À la carte"
+  },
+  {
+    "name": "La Bohème",
+    "url": "https://www.laboheme.lt/meniu/",
+    "start_text": "MAISTO MENIU",
+    "end_text": "Rezervuoti staliuką"
+  },
+  {
+    "name": "Fabrikelis",
+    "url": "https://fabrikelis.lt/pages/meniu",
+    "start_text": "A LA CARTE",
+    "end_text": "Pasirenkant variantą"
+  },
+  {
+    "name": "Demo Loftas",
+    "url": "https://demoloftas.lt/wp-content/uploads/2025/10/Meniu-Servisas-eng-web.pdf"
+  }
+]

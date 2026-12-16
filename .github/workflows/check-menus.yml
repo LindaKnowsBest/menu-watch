@@ -1,0 +1,58 @@
+# Runs fetch.py on GitHub's computers, saves any menu changes to the
+# repository, and publishes the docs/ folder as the website (GitHub Pages).
+name: Check menus
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # every day at 06:00 UTC
+  workflow_dispatch:       # adds a "Run workflow" button in the Actions tab
+  push:
+    branches: [main]       # also runs when you push changes, e.g. new restaurants
+
+permissions:
+  contents: write          # to save menu changes
+  pages: write             # to publish the website
+  id-token: write          # needed by GitHub Pages
+
+concurrency:
+  group: check-menus
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Check the menus
+        run: python3 fetch.py
+
+      - name: Save menu changes to the repository
+        run: |
+          git add -A
+          if git diff --staged --quiet -- menus; then
+            echo "No menu changes, nothing to save."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Menu changes found"
+          git pull --rebase
+          git push
+
+      - name: Prepare the website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish the website
+        id: deploy
+        uses: actions/deploy-pages@v4

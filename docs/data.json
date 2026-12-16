@@ -1,0 +1,137 @@
+{
+  "last_run": "2026-12-16T10:28:14+00:00",
+  "restaurants": [
+    {
+      "name": "Momo Grill (Vilnius)",
+      "url": "https://meniuvilnius.momogrill.lt/",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Augustin",
+      "url": "https://meniu.augustin.lt/",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Džiaugsmas",
+      "url": "https://www.dziaugsmas.com/valgiarastis",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Skóg",
+      "url": "https://skog.lt/dining",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Gaspar's",
+      "url": "https://www.gaspars.lt/menu",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Motif",
+      "url": "https://www.motif.lt/",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "La Bohème",
+      "url": "https://www.laboheme.lt/meniu/",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Fabrikelis",
+      "url": "https://fabrikelis.lt/pages/meniu",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    },
+    {
+      "name": "Demo Loftas",
+      "url": "https://demoloftas.lt/wp-content/uploads/2025/10/Meniu-Servisas-eng-web.pdf",
+      "state": "ok",
+      "message": "",
+      "last_changed": "2026-12-16T10:27:42+00:00"
+    }
+  ],
+  "changes": [
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Momo Grill (Vilnius)",
+      "url": "https://meniuvilnius.momogrill.lt/",
+      "type": "new",
+      "line_count": 90
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Augustin",
+      "url": "https://meniu.augustin.lt/",
+      "type": "new",
+      "line_count": 53
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Džiaugsmas",
+      "url": "https://www.dziaugsmas.com/valgiarastis",
+      "type": "pdf_new",
+      "pdf_url": "https://www.dziaugsmas.com/valgiarastis",
+      "file": "a-la-carte.pdf"
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Skóg",
+      "url": "https://skog.lt/dining",
+      "type": "new",
+      "line_count": 36
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Gaspar's",
+      "url": "https://www.gaspars.lt/menu",
+      "type": "pdf_new",
+      "pdf_url": "https://www.gaspars.lt/_files/ugd/dc9e7b_de1f1423ff6b40e48b3008fe1170b594.pdf",
+      "file": "LT_1030.pdf"
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Motif",
+      "url": "https://www.motif.lt/",
+      "type": "pdf_new",
+      "pdf_url": "https://www.motif.lt/wp-content/uploads/MOTIF-Food-menu-EN-FULL-1.pdf",
+      "file": "MOTIF-Food-menu-EN-FULL-1.pdf"
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "La Bohème",
+      "url": "https://www.laboheme.lt/meniu/",
+      "type": "new",
+      "line_count": 124
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Fabrikelis",
+      "url": "https://fabrikelis.lt/pages/meniu",
+      "type": "new",
+      "line_count": 75
+    },
+    {
+      "time": "2026-12-16T10:27:42+00:00",
+      "restaurant": "Demo Loftas",
+      "url": "https://demoloftas.lt/wp-content/uploads/2025/10/Meniu-Servisas-eng-web.pdf",
+      "type": "pdf_new",
+      "pdf_url": "https://demoloftas.lt/wp-content/uploads/2025/10/Meniu-Servisas-eng-web.pdf",
+      "file": "Meniu-Servisas-eng-web.pdf"
+    }
+  ]
+}
