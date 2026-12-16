@@ -1,50 +1,223 @@
 [
   {
-    "name": "Momo Grill (Vilnius)",
-    "url": "https://meniuvilnius.momogrill.lt/",
+    "name": "14Horses",
+    "city": "Vilnius",
+    "url": "https://14horses.lt/",
     "start_text": "À la carte",
-    "end_text": ""
+    "end_text": "All prices in EUR"
+  },
+  {
+    "name": "Amandus",
+    "city": "Vilnius",
+    "url": "https://amandus.lt/pages/degustacine-vakariene",
+    "start_text": "DEGUSTACINĖ VAKARIENĖ",
+    "end_text": "Pasirenkant variantą"
   },
   {
     "name": "Augustin",
+    "city": "Vilnius",
     "url": "https://meniu.augustin.lt/",
-    "start_text": "À la carte",
-    "end_text": ""
+    "start_text": "À la carte"
+  },
+  {
+    "name": "B'ARN bistro",
+    "city": "Vilnius",
+    "url": "https://barnbistro.lt/",
+    "skip": "The website builds its pages with JavaScript, which this checker can't read."
+  },
+  {
+    "name": "Da Antonio",
+    "city": "Vilnius",
+    "url": "https://www.antonio.lt/",
+    "skip": "The menu is inside a separate menu app (greet.menu) that this checker can't read."
+  },
+  {
+    "name": "Demo Loftas",
+    "city": "Vilnius",
+    "url": "https://demoloftas.lt/wp-content/uploads/2025/10/Meniu-Servisas-eng-web.pdf"
+  },
+  {
+    "name": "Dine",
+    "city": "Vilnius",
+    "url": "https://guide.michelin.com/en/vilnius-region/vilnius_1985479/restaurant/dine-1209016",
+    "skip": "No restaurant website with a menu was found."
   },
   {
     "name": "Džiaugsmas",
-    "url": "https://www.dziaugsmas.com/valgiarastis"
+    "city": "Vilnius",
+    "url": "https://www.dziaugsmas.com/valgiarastis",
+    "pdf_columns": true
   },
   {
-    "name": "Skóg",
-    "url": "https://skog.lt/dining",
-    "start_text": "Vakarienė Skóg",
-    "end_text": "Rezervuoti staliuką"
+    "name": "Ertlio namas",
+    "city": "Vilnius",
+    "url": "https://ertlionamas.lt/lt/valgiarastis-ir-gerimai",
+    "start_text": "DUONA IR PASITIKIMO UŽKANDIS",
+    "end_text": "Gėrimai"
   },
   {
-    "name": "Gaspar's",
-    "url": "https://www.gaspars.lt/menu",
-    "pdf_link": "LT_"
-  },
-  {
-    "name": "Motif",
-    "url": "https://www.motif.lt/",
-    "pdf_link": "À la carte"
-  },
-  {
-    "name": "La Bohème",
-    "url": "https://www.laboheme.lt/meniu/",
-    "start_text": "MAISTO MENIU",
-    "end_text": "Rezervuoti staliuką"
-  },
-  {
-    "name": "Fabrikelis",
+    "name": "Fabrikėlis",
+    "city": "Vilnius",
     "url": "https://fabrikelis.lt/pages/meniu",
     "start_text": "A LA CARTE",
     "end_text": "Pasirenkant variantą"
   },
   {
-    "name": "Demo Loftas",
-    "url": "https://demoloftas.lt/wp-content/uploads/2025/10/Meniu-Servisas-eng-web.pdf"
+    "name": "Gaspar's",
+    "city": "Vilnius",
+    "url": "https://www.gaspars.lt/menu",
+    "pdf_link": "LT_"
+  },
+  {
+    "name": "HeJi",
+    "city": "Vilnius",
+    "url": "https://heji.lt/",
+    "pdf_link": "À la Carte Menu"
+  },
+  {
+    "name": "La Bohème",
+    "city": "Vilnius",
+    "url": "https://www.laboheme.lt/meniu/",
+    "start_text": "MAISTO MENIU",
+    "end_text": "Rezervuoti staliuką"
+  },
+  {
+    "name": "La Capital",
+    "city": "Vilnius",
+    "url": "https://lacapital.lt/",
+    "pdf_link": "MENIU (LT)"
+  },
+  {
+    "name": "Le Travi",
+    "city": "Vilnius",
+    "url": "https://www.facebook.com/LeTraviVilnius",
+    "skip": "The menu is written on a blackboard in the restaurant and changes often. There's no menu online."
+  },
+  {
+    "name": "Momo Grill",
+    "city": "Vilnius",
+    "url": "https://meniuvilnius.momogrill.lt/",
+    "start_text": "À la carte"
+  },
+  {
+    "name": "Motif",
+    "city": "Vilnius",
+    "url": "https://www.motif.lt/",
+    "pdf_link": "À la carte"
+  },
+  {
+    "name": "Nineteen18",
+    "city": "Vilnius",
+    "url": "https://www.nineteen18.lt/",
+    "start_text": "The dinner is presented",
+    "end_text": "To accompany your dinner"
+  },
+  {
+    "name": "Pacai",
+    "city": "Vilnius",
+    "url": "https://hotelpacai.com/lt/",
+    "skip": "No restaurant menu was found on the hotel's website."
+  },
+  {
+    "name": "Pas mus",
+    "city": "Vilnius",
+    "url": "https://www.facebook.com/Pasmusrestoranas",
+    "skip": "A seasonal tasting menu that isn't published online."
+  },
+  {
+    "name": "Protėviai",
+    "city": "Vilnius",
+    "url": "http://www.proteviai.com/",
+    "skip": "No menu was found on the website."
+  },
+  {
+    "name": "Saint Germain",
+    "city": "Vilnius",
+    "url": "https://saintgermain.lt/meniu",
+    "start_text": "Užkandžiai prie vyno",
+    "end_text": "Baltasis vynas"
+  },
+  {
+    "name": "Skóg",
+    "city": "Vilnius",
+    "url": "https://skog.lt/dining",
+    "start_text": "Vakarienė Skóg",
+    "end_text": "Rezervuoti staliuką"
+  },
+  {
+    "name": "Somm",
+    "city": "Vilnius",
+    "url": "https://somm.lt/",
+    "pdf_link": "meniu"
+  },
+  {
+    "name": "Bizarre",
+    "city": "Vilnius, Nida",
+    "url": "https://www.bizarre.lt/",
+    "skip": "No menu was found on the website."
+  },
+  {
+    "name": "Arrivée",
+    "city": "Kaunas",
+    "url": "https://arrivee.lt/degustacinis-meniu",
+    "start_text": "DEGUSTACINIS MENIU",
+    "end_text": "+370 695 28208"
+  },
+  {
+    "name": "DIA",
+    "city": "Kaunas",
+    "url": "https://restoranasdia.lt/dia-a-la-carte/",
+    "start_text": "UŽKANDŽIAI",
+    "end_text": "GAIVIEJI GĖRIMAI"
+  },
+  {
+    "name": "Nüman",
+    "city": "Kaunas",
+    "url": "https://numan.lt/meniu/",
+    "start_text": "Užkandžiai",
+    "end_text": "Rezervacijos"
+  },
+  {
+    "name": "Alba bistro",
+    "city": "Klaipėda",
+    "url": "https://www.instagram.com/alba_bistro/",
+    "skip": "Only on Instagram and Facebook. There's no menu online."
+  },
+  {
+    "name": "Monai",
+    "city": "Klaipėda",
+    "url": "https://dish-digests-seo.lovable.app/embed/monai?lang=lt",
+    "start_text": "À la carte"
+  },
+  {
+    "name": "Monist",
+    "city": "Palanga",
+    "url": "https://www.monist.lt/",
+    "skip": "No menu was found on the website."
+  },
+  {
+    "name": "Todá",
+    "city": "Palanga, Nida",
+    "url": "https://www.facebook.com/todarestoranas",
+    "skip": "Only on Facebook, and open from May to September. There's no menu online."
+  },
+  {
+    "name": "Pievos",
+    "city": "Birštonas",
+    "url": "https://pievosbirstone.lt/meniu/",
+    "start_text": "Savaitgalio pusryčiai",
+    "end_text": "Gėrimai"
+  },
+  {
+    "name": "Šturmų švyturys",
+    "city": "Ventės ragas",
+    "url": "http://sturmusvyturys.lt/",
+    "skip": "No menu was found on the website."
+  },
+  {
+    "name": "Red Brick",
+    "city": "Ukmergės raj.",
+    "url": "https://red-brick.lt/",
+    "skip": "The website was down (error 503) when this list was made."
   }
 ]

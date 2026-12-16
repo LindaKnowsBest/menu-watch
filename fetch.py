@@ -10,10 +10,12 @@ For every restaurant in restaurants.json it:
   4. if lines were added or removed, saves the new text and adds the change
      to docs/data.json, which the website (docs/index.html) shows.
 
-PDF menus can't be read line by line, so for those it notices when the PDF
-file itself is replaced with a new one.
+For PDF menus it notices when the PDF file is replaced, and reads the dishes
+with the pdftotext program (it comes with Git for Windows; on Linux it is in
+the poppler-utils package).
 
-It only uses Python's standard library, so there is nothing to install.
+Apart from pdftotext it only uses Python's standard library, so there is
+nothing to install.
 """
 
 import difflib
@@ -21,7 +23,10 @@ import hashlib
 import http.client
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import unicodedata
 import urllib.error
 import urllib.request
@@ -114,12 +119,14 @@ def html_to_lines(html):
 def cut_section(lines, start_text, end_text):
     """Keeps only the part of the page from start_text up to end_text."""
     if start_text:
-        for i, line in enumerate(lines):
-            if start_text.lower() in line.lower():
-                lines = lines[i:]
-                break
-        else:
+        wanted = start_text.lower()
+        # A line that is exactly start_text (like a heading) wins over a
+        # sentence that only mentions it.
+        exact = [i for i, line in enumerate(lines) if line.lower() == wanted]
+        inside = [i for i, line in enumerate(lines) if wanted in line.lower()]
+        if not inside:
             raise PageProblem(f'Could not find the start_text "{start_text}" on the page.')
+        lines = lines[(exact or inside)[0]:]
     if end_text:
         for i, line in enumerate(lines[1:], start=1):
             if end_text.lower() in line.lower():
@@ -249,28 +256,83 @@ def find_pdf_link(page, pdf_link):
     raise PageProblem(f'Could not find a PDF link with "{pdf_link}" on the page.')
 
 
-def check_pdf(menu_file, pdf, address, label):
-    """Notices when a PDF menu is replaced. (It can't read the dishes in it.)"""
+def find_pdftotext():
+    """Finds the pdftotext program, which reads the text out of PDF files."""
+    found = shutil.which("pdftotext")
+    if found:
+        return found
+    # Git for Windows comes with a copy, but doesn't put it on the PATH.
+    for folder in (r"C:\Program Files\Git", r"C:\Program Files (x86)\Git"):
+        path = Path(folder) / "mingw64" / "bin" / "pdftotext.exe"
+        if path.exists():
+            return str(path)
+    raise PageProblem("Can't read PDF menus: the pdftotext program was not found.")
+
+
+def pdf_to_lines(body, columns=False):
+    """Reads the text of a PDF menu, one line per dish, heading, price...
+
+    columns=True is for menus printed in two columns side by side: it keeps
+    the page layout and splits each line where there is a wide gap.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        pdf_path = Path(folder) / "menu.pdf"
+        pdf_path.write_bytes(body)
+        command = [find_pdftotext()] + (["-layout"] if columns else []) + ["-enc", "UTF-8", str(pdf_path), "-"]
+        result = subprocess.run(command, capture_output=True, timeout=60)
+    lines = []
+    for raw_line in result.stdout.decode("utf-8", errors="replace").splitlines():
+        for piece in re.split(r"\s{3,}", raw_line.strip()) if columns else [raw_line]:
+            line = " ".join(piece.split())
+            if line and (not lines or lines[-1] != line):
+                lines.append(line)
+    return lines
+
+
+def read_menu_file(menu_file):
+    """Returns (menu lines, PDF fingerprint) saved last time. Both empty if none."""
+    if not menu_file.exists():
+        return [], None
+    lines = menu_file.read_text(encoding="utf-8").splitlines()
+    if not lines or not lines[0].startswith("PDF menu"):
+        return lines, None
+    # PDF menus start with a few lines about the file, then an empty line.
+    header = lines[:lines.index("")] if "" in lines else lines
+    fingerprint = next((h.removeprefix("Fingerprint: ") for h in header if h.startswith("Fingerprint: ")), None)
+    return lines[len(header) + 1:], fingerprint
+
+
+def check_pdf(restaurant, menu_file, pdf, address, label):
+    """Checks a PDF menu: has the file been replaced, and what's new in it?"""
     fingerprint = hashlib.sha256(pdf.body).hexdigest()
-    old_fingerprint = None
-    if menu_file.exists():
-        for line in menu_file.read_text(encoding="utf-8").splitlines():
-            if line.startswith("Fingerprint: "):
-                old_fingerprint = line.removeprefix("Fingerprint: ")
-    if fingerprint == old_fingerprint:
+    old_lines, old_fingerprint = read_menu_file(menu_file)
+    same_file = fingerprint == old_fingerprint
+    # Only the file is compared, not its text, because different versions of
+    # pdftotext can read the same file slightly differently.
+    if same_file and old_lines:
         return None
-    save_lines(menu_file, [
-        "PDF menu",
-        f"File: {label}",
-        f"Address: {address}",
-        f"Size: {max(1, round(len(pdf.body) / 1024))} KB",
-        f"Fingerprint: {fingerprint}",
-    ])
-    return {
-        "type": "pdf_new" if old_fingerprint is None else "pdf_changed",
-        "pdf_url": address,
-        "file": label,
-    }
+
+    lines = cut_section(pdf_to_lines(pdf.body, restaurant.get("pdf_columns", False)),
+                        restaurant.get("start_text", ""),
+                        restaurant.get("end_text", ""))
+    if len(lines) < 3:
+        lines = []  # a PDF of pictures: we can only tell when it's replaced
+    if same_file and not lines:
+        return None
+    save_lines(menu_file, [f"PDF menu: {label}", f"Address: {address}",
+                           f"Fingerprint: {fingerprint}", ""] + lines)
+
+    change = {"pdf_url": address, "file": label}
+    if old_fingerprint is None or same_file:  # the first time we read this menu
+        change.update(type="new" if lines else "pdf_new", line_count=len(lines))
+    elif lines and old_lines:
+        parts = compare(old_lines, lines)
+        change.update(type="changed", parts=parts,
+                      added_count=sum(len(part["added"]) for part in parts),
+                      removed_count=sum(len(part["removed"]) for part in parts))
+    else:
+        change["type"] = "pdf_changed"
+    return change
 
 
 # --------------------------------------------------------------- comparing menus
@@ -319,11 +381,11 @@ def check(restaurant):
         pdf = download_allowed(pdf_url)
         if not pdf.is_pdf():
             raise PageProblem(f'The link "{label}" is not a PDF file.')
-        return check_pdf(menu_file, pdf, pdf_url, label)
+        return check_pdf(restaurant, menu_file, pdf, pdf_url, label)
 
     # The address itself is a PDF file.
     if page.is_pdf():
-        return check_pdf(menu_file, page, url, file_name_in(page.url))
+        return check_pdf(restaurant, menu_file, page, url, file_name_in(page.url))
 
     if page.content_type.startswith("image/"):
         raise PageProblem("This link is a picture, not a web page.")
@@ -390,13 +452,17 @@ def main():
         name, url = restaurant["name"], restaurant["url"]
         status = {
             "name": name,
+            "city": restaurant.get("city", ""),
             "url": url,
             "state": "ok",
             "message": "",
             "last_changed": previous.get(name, {}).get("last_changed"),
         }
         try:
-            if urlsplit(url).hostname in ("example.com", "www.example.com"):
+            if restaurant.get("skip"):
+                status.update(state="skipped", message=restaurant["skip"])
+                print(f"  {name}: skipped ({restaurant['skip']})")
+            elif urlsplit(url).hostname in ("example.com", "www.example.com"):
                 status.update(state="example",
                               message="Example entry. Replace it with a real restaurant's menu link.")
                 print(f"  {name}: example entry, skipped")
@@ -419,6 +485,8 @@ def main():
         except PageProblem as problem:
             status.update(state="problem", message=str(problem))
             print(f"  {name}: PROBLEM - {problem}")
+        # The last saved menu, so the website can show the dishes.
+        status["menu"] = read_menu_file(MENUS_DIR / file_name_for(name))[0]
         statuses.append(status)
 
     data["last_run"] = now

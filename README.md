@@ -43,6 +43,10 @@ Add an entry to `restaurants.json`:
   changes often (news, events, today's date), put a word from the start of the
   menu in `start_text` and a word from just after the menu in `end_text`. Only
   the text between them is compared.
+- `city` is optional and is shown next to the name on the website.
+- `skip` is for a restaurant you want on the list but that can't be checked,
+  for example one with its menu only on Instagram. Write the reason in it:
+  `"skip": "Only on Instagram."` The website shows it as "Not checked".
 - Every entry except the last one needs a comma after its `}`.
 
 Then run `python fetch.py` and open the restaurant's file in `menus/`. If it
@@ -51,8 +55,10 @@ picture or loaded by JavaScript, and this checker can't read it.
 
 ### PDF menus
 
-The checker can't read the dishes in a PDF, but it notices when the PDF is
-replaced with a new one, and the website links to the new file.
+The checker reads the dishes in a PDF with the `pdftotext` program. It comes
+with Git for Windows, and GitHub installs it before each check. It only looks
+at the text again when the PDF file itself changes. A PDF made of pictures
+can't be read: for those it only notices when the file is replaced.
 
 - If `url` is the PDF itself, nothing else is needed.
 - If a page links to the PDF, use the page as `url` and add `pdf_link`: a word
@@ -67,6 +73,10 @@ replaced with a new one, and the website links to the new file.
     "pdf_link": "À la carte"
   }
 ```
+
+If a PDF menu is printed in two columns side by side and the dishes come out
+mixed up, add `"pdf_columns": true`. `start_text` and `end_text` work for
+PDFs too.
 
 ### Menus in a pop-up or a "View menu" button
 
@@ -107,7 +117,9 @@ so run `git pull` before you start editing, to get them.
 
 - It checks each page once a day and follows each site's `robots.txt` (the
   file where websites say what bots may read).
-- For PDF menus it notices a new file, but can't list which dishes changed.
+- The website shows each restaurant's latest menu in a fold-out under its
+  name. It guesses which lines are headings, dishes, descriptions and prices,
+  so an odd menu layout can look a little off.
 - Menus that are pictures, and menus on Instagram or Facebook, are not
   supported.
 - If nothing new is saved for 60 days, GitHub pauses the daily run and sends
